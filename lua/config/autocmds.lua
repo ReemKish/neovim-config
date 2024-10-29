@@ -118,13 +118,3 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
   end,
 })
-
-vim.api.nvim_create_autocmd({ "BufEnter" }, {
-  group = augroup("vert_help"),
-  pattern = "*.txt",
-  callback = function(ev)
-    if vim.bo[ev.buf].ft == "help" then
-      vim.cmd [[wincmd L]]
-    end
-  end,
-})

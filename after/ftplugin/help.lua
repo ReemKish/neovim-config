@@ -6,3 +6,4 @@ if _G.MiniClue ~= nil then
 end
 
 vim.b.miniindentscope_disable = true
+vim.cmd [[wincmd L]]
