@@ -1,5 +1,5 @@
-M = { 'echasnovski/mini.trailspace' }
-
-M.opts = {}
-
-return M
+return {
+  'echasnovski/mini.trailspace',
+  event = { "InsertEnter" },
+  opts = {},
+}

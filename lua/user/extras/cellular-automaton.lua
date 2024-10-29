@@ -5,7 +5,7 @@ local M = {
 function M.config()
   local wk = require "which-key"
   wk.register {
-    ["<leader>y"] = { "<cmd>CellularAutomaton make_it_rain<CR>", "Cellular Automaton" },
+    ["<LEADER>y"] = { "<cmd>CellularAutomaton make_it_rain<CR>", "Cellular Automaton" },
   }
 end
 

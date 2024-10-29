@@ -1,5 +1,5 @@
-M = { 'echasnovski/mini.indentscope' }
-
-M.opts = {}
-
-return M
+return {
+  'echasnovski/mini.indentscope',
+  event = { "InsertEnter" },
+  opts = {},
+}

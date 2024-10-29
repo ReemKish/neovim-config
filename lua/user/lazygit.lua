@@ -14,7 +14,7 @@ local M = {
   -- setting the keybinding for LazyGit with 'keys' is recommended in
   -- order to load the plugin when the command is run for the first time
   keys = {
-     { "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" }
+     { "<LEADER>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" }
   },
   event = "VeryLazy"
 }
@@ -22,7 +22,7 @@ local M = {
 function M.config()
   local wk = require "which-key"
   wk.register {
-    ["<leader>gg"] = { "<cmd>LazyGit<CR>", "Lazygit" },
+    ["<LEADER>gg"] = { "<cmd>LazyGit<CR>", "Lazygit" },
   }
 end
 

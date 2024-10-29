@@ -1,15 +1,5 @@
 -- Define main config table
-_G.Config = {
-	path_package = vim.fn.stdpath('data') .. '/site/',
-	path_source = vim.fn.stdpath('config') .. '/src/',
-}
-
--- Create scratch buffer and focus on it
-Config.new_scratch_buffer = function()
-  local buf_id = vim.api.nvim_create_buf(true, true)
-  vim.api.nvim_win_set_buf(0, buf_id)
-  return buf_id
-end
+_G.Config = {}
 
 -- Tabpage with lazygit
 Config.open_lazygit = function()

@@ -1,5 +1,4 @@
-M = { 'echasnovski/mini.move' }
-
-M.opts = {}
-
-return M
+return {
+  'echasnovski/mini.move',
+  opts = {},
+}

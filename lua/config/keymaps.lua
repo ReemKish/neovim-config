@@ -1,12 +1,39 @@
 local keymap = function(mode, lhs, rhs, opts)
-  opts = opts or { noremap = true, silent=true }
+  opts = opts or { noremap = true, silent = true }
   vim.keymap.set(mode, lhs, rhs, opts)
+end
+
+local keyunmap = function(mode, lhs)
+  vim.keymap.del(mode, lhs)
+end
+
+local insert_comment = function(prefix_keys)
+  prefix_keys = prefix_keys or ""
+  local comment_fmt = vim.api.nvim_get_option_value("commentstring", {})
+  local empty_comment = string.format(comment_fmt, "")
+  vim.api.nvim_input(prefix_keys .. empty_comment)
 end
 
 -- Set leader to space.
 keymap("n", "<Space>", "<Nop>")
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+
+keymap("n", "gcA", function()
+  insert_comment("A  ")
+end) -- Append comment at the end of the line.
+keymap("n", "gco", function()
+  insert_comment("o")
+end) -- Begin comment in a new line below
+keymap("n", "gcO", function()
+  insert_comment("O")
+end) -- Begin comment in a new line above
+
+-- Unmap default LSP keymappings (:h grr)
+keyunmap("n", "grr")
+keyunmap("n", "gra")
+keyunmap("n", "gri")
+keyunmap("n", "grn")
 
 -- Better window navigation, with tmux interoperation.
 keymap("n", "<C-h>", ":NavigatorLeft<CR>")
@@ -16,16 +43,18 @@ keymap("n", "<C-l>", ":NavigatorRight<CR>")
 keymap("n", "<C-tab>", ":NavigatorPrevious<CR>")
 
 -- Traditional editor keymaps.
-keymap({"n", "i"}, "<C-s>", "<ESC>:confirm w<CR>")  -- save
-keymap({"n", "i"}, "<C-q>", "<ESC>:confirm q<CR>")  -- quit
+keymap({ "n", "i" }, "<C-s>", "<CMD>confirm write<CR>") -- save
+keymap({ "n", "i" }, "<C-q>", "<CMD>confirm quit<CR>") -- quit
 
 -- Show pattern matches in the middle of the screen.
-keymap("n", "n", "nzz")
-keymap("n", "N", "Nzz")
-keymap("n", "*", "*zz")
-keymap("n", "#", "#zz")
-keymap("n", "g*", "g*zz")
-keymap("n", "g#", "g#zz")
+-- keymap("n", "n", "nzvzz")
+-- keymap("n", "N", "Nzvzz")
+-- keymap("n", "*", "*zvzz")
+-- keymap("n", "#", "#zvzz")
+-- keymap("n", "g*", "g*zvzz")
+-- keymap("n", "g#", "g#zvzz")
+
+keymap("n", "Z", vim.diagnostic.open_float)
 
 -- Stay in visual mode when readjusting indentation.
 keymap("v", "<", "<gv")
@@ -47,4 +76,4 @@ vim.keymap.set("n", "<Tab>", "<cmd>:popup mousemenu<CR>")
 keymap({ "n", "o", "x" }, "<s-h>", "^")
 keymap({ "n", "o", "x" }, "<s-l>", "g_")
 
-vim.api.nvim_set_keymap('t', '<C-;>', '<C-\\><C-n>', {noremap = true, silent=true})
+vim.api.nvim_set_keymap("t", "<C-;>", "<C-\\><C-n>", { noremap = true, silent = true })

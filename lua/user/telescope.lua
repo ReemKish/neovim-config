@@ -6,15 +6,15 @@ local M = {
 function M.config()
   local wk = require "which-key"
   wk.register {
-    ["<leader>b"] = { "<cmd>Telescope buffers previewer=true<cr>", "Buffers" },
-    ["<leader>fb"] = { "<cmd>Telescope git_branches<cr>", "Checkout branch" },
-    ["<leader>fc"] = { "<cmd>Telescope colorscheme<cr>", "Colorscheme" },
-    ["<leader>ff"] = { "<cmd>Telescope find_files<cr>", "Find files" },
-    ["<leader>fp"] = { "<cmd>lua require('telescope').extensions.projects.projects()<cr>", "Projects" },
-    ["<leader>ft"] = { "<cmd>Telescope live_grep<cr>", "Find Text" },
-    ["<leader>fh"] = { "<cmd>Telescope help_tags<cr>", "Help" },
-    ["<leader>fl"] = { "<cmd>Telescope resume<cr>", "Last Search" },
-    ["<leader>fr"] = { "<cmd>Telescope oldfiles<cr>", "Recent File" },
+    ["<LEADER>b"] = { "<cmd>Telescope buffers previewer=true<cr>", "Buffers" },
+    ["<LEADER>fb"] = { "<cmd>Telescope git_branches<cr>", "Checkout branch" },
+    ["<LEADER>fc"] = { "<cmd>Telescope colorscheme<cr>", "Colorscheme" },
+    ["<LEADER>ff"] = { "<cmd>Telescope find_files<cr>", "Find files" },
+    ["<LEADER>fp"] = { "<cmd>lua require('telescope').extensions.projects.projects()<cr>", "Projects" },
+    ["<LEADER>ft"] = { "<cmd>Telescope live_grep<cr>", "Find Text" },
+    ["<LEADER>fh"] = { "<cmd>Telescope help_tags<cr>", "Help" },
+    ["<LEADER>fl"] = { "<cmd>Telescope resume<cr>", "Last Search" },
+    ["<LEADER>fr"] = { "<cmd>Telescope oldfiles<cr>", "Recent File" },
   }
 
   local icons = require "user.icons"

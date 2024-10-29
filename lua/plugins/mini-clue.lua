@@ -5,8 +5,8 @@ M.opts = function()
   return {
     triggers = {
       -- Leader triggers
-      { mode = 'n', keys = '<Leader>' },
-      { mode = 'x', keys = '<Leader>' },
+      { mode = 'n', keys = '<LEADER>' },
+      { mode = 'x', keys = '<LEADER>' },
 
       -- Built-in completion
       { mode = 'i', keys = '<C-x>' },
@@ -36,7 +36,6 @@ M.opts = function()
     },
 
     clues = {
-      Config.leader_group_clues ,
       miniclue.gen_clues.builtin_completion(),
       miniclue.gen_clues.g(),
       miniclue.gen_clues.marks(),

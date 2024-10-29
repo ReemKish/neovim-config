@@ -61,7 +61,7 @@ function M.config()
 
   local opts = {
     mode = "n", -- NORMAL mode
-    prefix = "<leader>",
+    prefix = "<LEADER>",
   }
 
   which_key.register(mappings, opts)

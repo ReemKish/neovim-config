@@ -1,5 +1,4 @@
-M = { 'echasnovski/mini.cursorword' }
-
-M.opts = {}
-
-return M
+return {
+  'echasnovski/mini.cursorword',
+  opts = {},
+}
