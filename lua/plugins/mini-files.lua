@@ -1,5 +1,5 @@
 return {
-  'echasnovski/mini.files',
+  "echasnovski/mini.files",
   keys = {
     { '<LEADER>e',  '',                                                          desc = '+Explore' },
     { '<LEADER>ec', '<CMD>lua MiniFiles.open(vim.fn.stdpath("config"))<CR>',     desc = 'Config' },
@@ -10,10 +10,12 @@ return {
   opts = {
     windows = {
       preview = true,
-      width_preview = 40,
-    }
+      width_preview = 60,
+    },
   },
   init = function()
+    -- Also load mini-files when vim is used to open a directory.
+    -- Without this, netrw will be used instead.
     vim.api.nvim_create_autocmd("BufEnter", {
       group = vim.api.nvim_create_augroup("mini_files_start_directory", { clear = true }),
       desc = "Start MiniFiles with directory",

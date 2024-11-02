@@ -13,11 +13,27 @@ return {
     ---@diagnostic disable-next-line: missing-fields
     opts = {
       ensure_installed = {
-        'bash',   'toml',   'cpp',  'css', 'python',
-        'yaml',   'rust',   'vim',  'tsx', 'vimdoc',
-        'json',   'html',   'lua',  'rst', 'regex',
-        'make',   'cmake',  'javascript',  'markdown',
-        'markdown_inline',  'c',
+        "bash",
+        "toml",
+        "cpp",
+        "css",
+        "python",
+        "yaml",
+        "rust",
+        "vim",
+        "tsx",
+        "vimdoc",
+        "json",
+        "html",
+        "lua",
+        "rst",
+        "regex",
+        "make",
+        "cmake",
+        "javascript",
+        "markdown",
+        "markdown_inline",
+        "c",
       },
       highlight = { enable = true },
       indent = { enable = true },
@@ -63,7 +79,8 @@ return {
 
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
-    -- event = "VeryLazy",
-    -- enabled = true,
+  },
+  {
+    "nvim-treesitter/nvim-treesitter-context",
   },
 }

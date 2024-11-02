@@ -8,13 +8,24 @@ return {
   ---@type blink.cmp.Config
   opts = {
     keymap = {
-      show = "<C-space>",
-      hide = "<C-e>",
-      accept = { "<Tab>", "<CR>" },
-      select_next = { "<Down>", "<C-j>" },
-      select_prev = { "<Up>", "<C-k>" },
-      show_documentation = "<C-space>",
-      hide_documentation = "<C-space>",
+      ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
+      ["<C-e>"] = { "hide" },
+      ["<Tab>"] = {
+        function(cmp)
+          if cmp.is_in_snippet() then
+            return cmp.accept()
+          else
+            return cmp.select_and_accept()
+          end
+        end,
+        "snippet_forward",
+        "fallback",
+      },
+      ["<S-Tab>"] = { "snippet_backward", "fallback" },
+      ["<Up>"] = { "select_prev" },
+      ["<Down>"] = { "select_next" },
+      ["<C-j>"] = { "select_next" },
+      ["<C-k>"] = { "select_prev" },
     },
 
     accept = {

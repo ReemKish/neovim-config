@@ -1,6 +1,5 @@
 return {
   "echasnovski/mini.bracketed",
-  enabled = false,
   opts = {
     {
       -- First-level elements are tables describing behavior of a target:

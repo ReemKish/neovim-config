@@ -1,22 +1,22 @@
 return {
   {
-    'nvim-treesitter/nvim-treesitter',
-    opts = { ensure_installed = { 'python' } },
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "python" } },
   },
   {
-    'neovim/nvim-lspconfig',
+    "neovim/nvim-lspconfig",
     keys = {
       {
-        '<LEADER>co',
-        require('util.lsp').action['source.organizeImports'],
-        desc = 'Organize imports',
-        ft = 'python',
+        "<LEADER>co",
+        require("util.lsp").action["source.organizeImports"],
+        desc = "Organize imports",
+        ft = "python",
       },
       {
-        '<LEADER>cF',
-        require('util.lsp').action['source.fixAll'],
-        desc = 'Fix all',
-        ft = 'python',
+        "<LEADER>cF",
+        require("util.lsp").action["source.fixAll"],
+        desc = "Fix all",
+        ft = "python",
       },
     },
     opts = {
@@ -28,12 +28,12 @@ return {
               lineLength = 88,
               lint = {
                 preview = true,
-                extendSelect = { 'ARG', 'RUF', 'I' },
+                extendSelect = { "ARG", "RUF", "I", "PT" },
                 ignore = {
                   -- Avoid conflict with Pyright.
-                  'F407',
+                  "F407",
                   -- Annoying
-                  'E741',
+                  "E741",
                 },
               },
             },
@@ -65,7 +65,7 @@ return {
             python = {
               analysis = {
                 diagnosticSeverityOverrides = {
-                  reportUndefinedVariable = 'none', -- Avoid conflict with Ruff.
+                  reportUndefinedVariable = "none", -- Avoid conflict with Ruff.
                 },
                 -- ignore = { '*' }, -- Ignore all files for analysis to exclusively use Ruff for linting.
               },
@@ -75,22 +75,19 @@ return {
       },
     },
   },
-  -- {
-  --   "nvim-neotest/neotest",
-  --   optional = true,
-  --   dependencies = {
-  --     "nvim-neotest/neotest-python",
-  --   },
-  --   opts = {
-  --     adapters = {
-  --       ["neotest-python"] = {
-  --         -- Here you can specify the settings for the adapter, i.e.
-  --         -- runner = "pytest",
-  --         -- python = ".venv/bin/python",
-  --       },
-  --     },
-  --   },
-  -- },
+
+  {
+    "nvim-neotest/neotest",
+    dependencies = {
+      "nvim-neotest/neotest-python",
+    },
+    opts = {
+      adapters = {
+        ["neotest-python"] = {},
+      },
+    },
+  },
+
   -- {
   --   "mfussenegger/nvim-dap",
   --   optional = true,
@@ -110,7 +107,7 @@ return {
   --     end,
   --   },
   -- },
-  --
+
   -- {
   --   "linux-cultist/venv-selector.nvim",
   --   branch = "regexp", -- Use this branch for the new version
@@ -128,13 +125,5 @@ return {
   --   --  Call config for python files and load the cached venv automatically
   --   ft = "python",
   --   keys = { { "<leader>cv", "<cmd>:VenvSelect<cr>", desc = "Select VirtualEnv", ft = "python" } },
-  -- },
-  --
-  -- {
-  --   "hrsh7th/nvim-cmp",
-  --   opts = function(_, opts)
-  --     opts.auto_brackets = opts.auto_brackets or {}
-  --     table.insert(opts.auto_brackets, "python")
-  --   end,
   -- },
 }

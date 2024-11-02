@@ -54,7 +54,7 @@ keymap({ "n", "i" }, "<C-q>", "<CMD>confirm quit<CR>") -- quit
 -- keymap("n", "g*", "g*zvzz")
 -- keymap("n", "g#", "g#zvzz")
 
-keymap("n", "Z", vim.diagnostic.open_float)
+keymap("n", "X", vim.diagnostic.open_float)
 
 -- Stay in visual mode when readjusting indentation.
 keymap("v", "<", "<gv")

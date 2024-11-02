@@ -67,24 +67,4 @@ nmap_leader([[ll]], vim.lsp.codelens.run,       'CodeLens Action')
 nmap_leader([[lq]], vim.diagnostic.setloclist,  'Quickfix')
 nmap_leader([[lr]], vim.lsp.buf.rename,         'Rename')
 
--- test
-nmap_leader([[T]],  '',                                            '+Test')
-nmap_leader([[TF]], '<Cmd>TestFile -strategy=make | copen<CR>',    'File (quickfix)')
-nmap_leader([[Tf]], '<Cmd>TestFile<CR>',                           'File')
-nmap_leader([[TL]], '<Cmd>TestLast -strategy=make | copen<CR>',    'Last (quickfix)')
-nmap_leader([[Tl]], '<Cmd>TestLast<CR>',                           'Last')
-nmap_leader([[TN]], '<Cmd>TestNearest -strategy=make | copen<CR>', 'Nearest (quickfix)')
-nmap_leader([[Tn]], '<Cmd>TestNearest<CR>',                        'Nearest')
-nmap_leader([[TS]], '<Cmd>TestSuite -strategy=make | copen<CR>',   'Suite (quickfix)')
-nmap_leader([[Ts]], '<Cmd>TestSuite<CR>',                          'Suite')
-
-local map_pick_core = function(keys, cwd, desc)
-  local rhs = function()
-    local sort_latest = MiniVisits.gen_sort.default({ recency_weight = 1 })
-    MiniExtra.pickers.visit_paths({ cwd = cwd, filter = 'core', sort = sort_latest }, { source = { name = desc } })
-  end
-  nmap_leader(keys, rhs, desc)
-end
-map_pick_core([[vc]], '', 'Core visits (all)')
-map_pick_core([[vC]], nil, 'Core visits (cwd)')
 -- stylua: ignore end
