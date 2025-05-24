@@ -30,14 +30,7 @@ return {
           local map_lsp_action = function(lhs, action, desc)
             vim.keymap.set("n", lhs, vim.lsp.buf[action], { desc = desc, buffer = true })
           end
-          map_lsp_action("gD", [[declaration]], "Goto Declaration")
           map_lsp_action("K", [[hover]], "Hover Documentation")
-          if not _G.TELESCOPE_LSP_ATTACHED then -- Prefer to use telescope for these.
-            map_lsp_action("gd", [[definition]], "Goto Definition")
-            map_lsp_action("gt", [[type_definition]], "Goto Type Definition")
-            map_lsp_action("gI", [[implementation]], "Goto Implementation")
-            map_lsp_action("gr", [[references]], "References")
-          end
         end,
       })
     end,

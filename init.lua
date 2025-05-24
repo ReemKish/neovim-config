@@ -1,4 +1,3 @@
-require "config.setup"
 require "config.settings"
 require "config.leadermaps"
 require "config.autocmds"

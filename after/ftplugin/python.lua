@@ -1,5 +1,5 @@
 -- Show line after desired maximum text width
-vim.opt_local.textwidth = 89
+vim.opt_local.textwidth = 119
 vim.opt_local.colorcolumn = "+1"
 vim.opt_local.expandtab = true
 vim.opt_local.shiftwidth = 4
