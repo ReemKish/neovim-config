@@ -25,6 +25,7 @@ return {
     },
     scroll = { enabled = true },
     indent = { enabled = true, only_current = true },
+    quickfile = { enabled = true },
   },
   -- stylua: ignore start
   keys = {
