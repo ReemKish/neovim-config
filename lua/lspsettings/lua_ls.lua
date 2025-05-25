@@ -19,7 +19,7 @@ M.on_attach = function(client, _)
 end
 
 M.root_dir = function(fname)
-  return lspconfig.util.root_pattern('.git')(fname) or lspconfig.util.path.dirname(fname)
+  return lspconfig.util.root_pattern('.git')(fname) or vim.fs.dirname(fname)
 end
 
 M.settings = {
