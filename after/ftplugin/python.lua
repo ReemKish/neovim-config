@@ -11,9 +11,6 @@ vim.opt_local.softtabstop = 4
 vim.g.pyindent_open_paren = "shiftwidth()"
 vim.g.pyindent_continue = "shiftwidth()"
 
--- mini.indentscope
-vim.b.miniindentscope_config = { options = { border = "top" } }
-
 vim.api.nvim_buf_set_var(0, "disabled_codeactions", {
   "Ruff: Fix all auto--fixable problems",
   "Ruff: Organize imports",
