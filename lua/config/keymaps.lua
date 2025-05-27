@@ -46,14 +46,10 @@ keymap("n", "<C-tab>", ":NavigatorPrevious<CR>")
 keymap({ "n", "i" }, "<C-s>", "<CMD>confirm write<CR>") -- save
 keymap({ "n", "i" }, "<C-q>", "<CMD>confirm quit<CR>") -- quit
 
--- Show pattern matches in the middle of the screen.
--- keymap("n", "n", "nzvzz")
--- keymap("n", "N", "Nzvzz")
--- keymap("n", "*", "*zvzz")
--- keymap("n", "#", "#zvzz")
--- keymap("n", "g*", "g*zvzz")
--- keymap("n", "g#", "g#zvzz")
+-- New file
+keymap("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 
+-- X shows diagnostics
 keymap("n", "X", vim.diagnostic.open_float)
 
 -- Stay in visual mode when readjusting indentation.
