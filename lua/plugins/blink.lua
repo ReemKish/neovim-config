@@ -1,12 +1,12 @@
 return {
   "Saghen/blink.cmp",
   config = true,
-  -- use a release tag to download pre-built binaries
   version = "*",
 
   --@module 'blink.cmp'
   --@type blink.cmp.Config
   opts = {
+    event = "InsertEnter",
     enabled = function()
       return not vim.tbl_contains({ "markdown" }, vim.bo.filetype)
         and vim.bo.buftype ~= 'prompt'
@@ -24,6 +24,7 @@ return {
       accept = { auto_brackets = { enabled = false } },
       menu = {
         draw = {
+          treesitter = { "lsp" },
           components = {
             kind_icon = {
               ellipsis = false,

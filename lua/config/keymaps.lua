@@ -1,63 +1,61 @@
-local keymap = function(mode, lhs, rhs, opts)
+local map = function(mode, lhs, rhs, opts)
   opts = opts or { noremap = true, silent = true }
   vim.keymap.set(mode, lhs, rhs, opts)
 end
 
-local keyunmap = function(mode, lhs)
+local unmap = function(mode, lhs)
   vim.keymap.del(mode, lhs)
 end
 
-local insert_comment = function(prefix_keys)
-  prefix_keys = prefix_keys or ""
-  local comment_fmt = vim.api.nvim_get_option_value("commentstring", {})
-  local empty_comment = string.format(comment_fmt, "")
-  vim.api.nvim_input(prefix_keys .. empty_comment)
-end
 
 -- Set leader to space.
-keymap("n", "<Space>", "<Nop>")
+map("n", "<Space>", "<Nop>")
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-keymap("n", "gcA", function()
-  insert_comment("A  ")
-end) -- Append comment at the end of the line.
-keymap("n", "gco", function()
-  insert_comment("o")
-end) -- Begin comment in a new line below
-keymap("n", "gcO", function()
-  insert_comment("O")
-end) -- Begin comment in a new line above
+
+-- Clear search and stop snippet on escape
+map({ "i", "n", "s" }, "<esc>", function()
+  vim.cmd("noh")
+  Util.cmp.actions.snippet_stop()
+  return "<esc>"
+end, { expr = true, desc = "Escape and Clear hlsearch" })
+
+
+-- Insert comments above/below/at end of line.
+map("n", "gcO", function() Util.edit.insert_comment("O") end, { desc = "Add Comment Above"})
+map("n", "gco", function() Util.edit.insert_comment("o") end, { desc = "Add Comment Below"})
+map("n", "gcA", function() Util.edit.insert_comment("A  ") end, { desc = "Add Comment To Line"})
 
 -- Unmap default LSP keymappings (:h grr)
-keyunmap("n", "grr")
-keyunmap("n", "gra")
-keyunmap("n", "gri")
-keyunmap("n", "grn")
+unmap("n", "grr")
+unmap("n", "gra")
+unmap("n", "gri")
+unmap("n", "grn")
 
 -- Better window navigation, with tmux interoperation.
-keymap("n", "<C-h>", ":NavigatorLeft<CR>")
-keymap("n", "<C-j>", ":NavigatorDown<CR>")
-keymap("n", "<C-k>", ":NavigatorUp<CR>")
-keymap("n", "<C-l>", ":NavigatorRight<CR>")
-keymap("n", "<C-tab>", ":NavigatorPrevious<CR>")
+map("n", "<C-h>", ":NavigatorLeft<CR>")
+map("n", "<C-j>", ":NavigatorDown<CR>")
+map("n", "<C-k>", ":NavigatorUp<CR>")
+map("n", "<C-l>", ":NavigatorRight<CR>")
+map("n", "<C-tab>", ":NavigatorPrevious<CR>")
 
 -- Traditional editor keymaps.
-keymap({ "n", "i" }, "<C-s>", "<CMD>confirm write<CR>") -- save
-keymap({ "n", "i" }, "<C-q>", "<CMD>confirm quit<CR>") -- quit
+map({ "n", "i" }, "<C-s>", "<CMD>confirm write<CR>") -- save
+map({ "n", "i" }, "<C-q>", "<CMD>confirm quit<CR>") -- quit
 
 -- New file
-keymap("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
+map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 
 -- X shows diagnostics
-keymap("n", "X", vim.diagnostic.open_float)
+map("n", "X", vim.diagnostic.open_float)
 
 -- Stay in visual mode when readjusting indentation.
-keymap("v", "<", "<gv")
-keymap("v", ">", ">gv")
+map("v", "<", "<gv")
+map("v", ">", ">gv")
 
 -- Don't override the yank register when pasting over selected text.
-keymap("x", "p", [["_dP]])
+map("x", "p", [["_dP]])
 
 -- Mouse right-click menu
 vim.cmd [[:amenu 10.100 mousemenu.Goto\ Definition <cmd>lua vim.lsp.buf.definition()<CR>]]
@@ -66,7 +64,7 @@ vim.keymap.set("n", "<RightMouse>", "<cmd>:popup mousemenu<CR>")
 vim.keymap.set("n", "<Tab>", "<cmd>:popup mousemenu<CR>")
 
 -- Use H and L to go to start of/end of line.
-keymap({ "n", "o", "x" }, "<s-h>", "^")
-keymap({ "n", "o", "x" }, "<s-l>", "g_")
+map({ "n", "o", "x" }, "<s-h>", "^")
+map({ "n", "o", "x" }, "<s-l>", "g_")
 
 vim.api.nvim_set_keymap("t", "<C-;>", "<C-\\><C-n>", { noremap = true, silent = true })
