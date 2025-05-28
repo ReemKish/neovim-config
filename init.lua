@@ -1,4 +1,4 @@
-require "config.settings"
+require "config.options"
 require "config.leadermaps"
 require "config.autocmds"
 require "config.keymaps"
