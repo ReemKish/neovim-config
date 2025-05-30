@@ -6,7 +6,6 @@ return {
   --@module 'blink.cmp'
   --@type blink.cmp.Config
   opts = {
-    event = "InsertEnter",
     enabled = function()
       return not vim.tbl_contains({ "markdown" }, vim.bo.filetype)
         and vim.bo.buftype ~= 'prompt'
