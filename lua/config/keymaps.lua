@@ -49,6 +49,9 @@ map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 -- X shows diagnostics
 map("n", "X", vim.diagnostic.open_float)
 
+-- lazy
+map("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy" })
+
 -- Stay in visual mode when readjusting indentation.
 map("v", "<", "<gv")
 map("v", ">", ">gv")
