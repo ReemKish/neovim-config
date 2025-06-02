@@ -61,6 +61,7 @@ vim.o.smartcase     = true     -- Don't ignore case when searching if pattern ha
 vim.o.smartindent   = true     -- Make indenting smart
 vim.o.tabstop       = 2        -- Insert 2 spaces for a tab
 vim.o.virtualedit   = 'block'  -- Allow going past the end of line in visual block mode
+vim.o.confirm       = true     -- Confirm to save changes before exiting modified buffer
 
 vim.opt.iskeyword:append('-')  -- Treat dash separated words as a word text object
 
