@@ -19,7 +19,7 @@ vim.cmd('filetype plugin indent on') -- Enable all filetype plugins
 vim.o.breakindent   = true      -- Indent wrapped lines to match line start
 -- vim.o.colorcolumn   = '+1'      -- Draw colored column one step to the right of desired maximum width
 vim.o.cursorline    = true      -- Enable highlighting of the current line
-vim.o.laststatus    = 2         -- Always show statusline
+vim.o.laststatus    = 3         -- Always show statusline, not per buffer
 vim.o.linebreak     = true      -- Wrap long lines at 'breakat' (if 'wrap' is set)
 vim.o.list          = true      -- Show helpful character indicators
 vim.o.number        = true      -- Show line numbers
