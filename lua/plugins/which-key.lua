@@ -19,6 +19,7 @@ return {
         { "<leader>t", group = "Test"},
         { "<leader>v", group = "Visits", icon = "" },
         { "<leader>q", group = "Quit/Session" },
+        { "<leader>o", group = "Overseer" },
         { "<leader>u", group = "UI", icon = { icon = "󰙵 ", color = "cyan" } },
         { "<leader>x", group = "Diagnostics/Quickfix", icon = { icon = "󱖫 ", color = "green" } },
         { "[", group = "prev" },
