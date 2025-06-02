@@ -5,6 +5,6 @@ return {
     "CellularAutomaton",
   },
   keys = {
-    { "<leader>C", "<cmd>CellularAutomaton make_it_rain<cr>", desc = "Make It Rain" },
+    { "<leader>~", "<cmd>CellularAutomaton make_it_rain<cr>" },
   },
 }
