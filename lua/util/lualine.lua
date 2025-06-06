@@ -1,6 +1,33 @@
----@class lazyvim.util.lualine
 local M = {}
 
+-- Mode -----------------------------------------------------------------------
+-- Taken from https://github.com/echasnovski/mini.statusline/blob/main/lua/mini/statusline.lua
+-- Custom `^V` and `^S` symbols to make this file appropriate for copy-paste
+-- (otherwise those symbols are not displayed).
+local CTRL_S = vim.api.nvim_replace_termcodes("<C-S>", true, true, true)
+local CTRL_V = vim.api.nvim_replace_termcodes("<C-V>", true, true, true)
+
+-- stylua: ignore start
+M.modes = setmetatable({
+  ['n']    = { long = 'Normal',   short = 'N'   },
+  ['v']    = { long = 'Visual',   short = 'V'   },
+  ['V']    = { long = 'V-Line',   short = 'V-L' },
+  [CTRL_V] = { long = 'V-Block',  short = 'V-B' },
+  ['s']    = { long = 'Select',   short = 'S'   },
+  ['S']    = { long = 'S-Line',   short = 'S-L' },
+  [CTRL_S] = { long = 'S-Block',  short = 'S-B' },
+  ['i']    = { long = 'Insert',   short = 'I'   },
+  ['R']    = { long = 'Replace',  short = 'R'   },
+  ['c']    = { long = 'Command',  short = 'C'   },
+  ['r']    = { long = 'Prompt',   short = 'P'   },
+  ['!']    = { long = 'Shell',    short = 'Sh'  },
+  ['t']    = { long = 'Terminal', short = 'T'   },
+}, {
+  __index = function()
+    return   { long = 'Unknown',  short = 'U',   hl = '%#MiniStatuslineModeOther#' }
+  end,
+})
+-- stylua: ignore end
 
 ---@param component any
 ---@param text string
@@ -84,6 +111,17 @@ function M.pretty_path(opts)
       readonly = M.format(self, opts.readonly_icon, opts.modified_hl)
     end
     return dir .. parts[#parts] .. readonly
+  end
+end
+
+---@param opts? {format?: "short" | "long"}
+function M.mode(opts)
+  opts = vim.tbl_extend("force", {
+    format = "short",
+  }, opts or {})
+
+  return function(self)
+    return M.modes[vim.api.nvim_get_mode().mode][opts.format]
   end
 end
 
