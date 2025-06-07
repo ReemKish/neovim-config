@@ -64,7 +64,7 @@ end
 function M.pretty_path(opts)
   opts = vim.tbl_extend("force", {
     modified_hl = "MatchParen",
-    directory_hl = "",
+    directory_hl = "LspCodeLens",
     filename_hl = "Bold",
     modified_sign = "",
     readonly_icon = " 󰌾 ",

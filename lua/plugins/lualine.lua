@@ -12,12 +12,13 @@ return {
   end,
   opts = function()
     local icons = Util.icons
-
+    local theme = require('lualine.themes.auto')
+    theme.normal.c = {fg = "lightgray", bg = "#181616"}
     vim.o.laststatus = vim.g.lualine_laststatus
 
     local opts = {
       options = {
-        theme = "auto",
+        theme = theme,
         globalstatus = vim.o.laststatus == 3,
         disabled_filetypes = { statusline = { "dashboard", "alpha", "ministarter", "snacks_dashboard" } },
       },
