@@ -40,11 +40,11 @@ return {
           { Util.lualine.pretty_path() },
         },
         lualine_x = {},
-        lualine_y = {
+        lualine_y = {},
+        lualine_z = {
           { "progress", separator = " ", padding = { left = 1, right = 0 } },
           { "location", padding = { left = 0, right = 1 } },
         },
-        lualine_z = { "datetime" },
       },
     }
 
