@@ -1,7 +1,6 @@
 return {
   "echasnovski/mini.statusline",
   version = "*",
-  enabled = true,
   opts = function()
     local TRUNCATE = math.huge
     -- stylua: ignore start
@@ -13,33 +12,19 @@ return {
     vim.api.nvim_set_hl(0, 'MiniStatuslineModeOtherAlt',   {fg = vim.api.nvim_get_hl(0, {name = "MiniStatuslineModeOther"}).bg})
     -- stylua: ignore end
 
-    local section_filename = function()
-      local ft = vim.bo.filetype
-      local default = { "%f%{&modified?'':''}%{&readonly?' 󰌾':''}", "MiniStatuslineFilename" }
-      local cases = {
-        trouble = { "󰙅", "DiagnosticError" },
-        snacks_picker_list = { "" },
-        snacks_picker_input = { "" },
-        minifiles = {
-          " " .. (string.match(vim.fn.expand("%f"), "//[^/]+/(.+)") or ""):gsub("^" .. vim.env.HOME, "~"),
-        },
-      }
-      local pair = cases[ft] or default
-      return pair[1], pair[2] or "MiniStatuslineFilename"
-    end
-
     return {
       content = {
         active = function()
           -- stylua: ignore start
           local mode, mode_hl   = MiniStatusline.section_mode({ trunc_width = TRUNCATE })
           local git             = MiniStatusline.section_git({ trunc_width = 40, icon = '' })
-          local diff            = MiniStatusline.section_diff({ trunc_width = 75 })
-          local diagnostics     = MiniStatusline.section_diagnostics({ trunc_width = 75 })
-          local lsp             = MiniStatusline.section_lsp({ trunc_width = 75 })
-          local fname, fname_hl = section_filename()
+          local diagnostics     = Util.statusline.section_diagnostics(MiniStatusline.section_diagnostics({ icon = "" }))
+          local icon, icon_hl   = Util.statusline.section_icon()
+          local fname, fname_hl = Util.statusline.section_filename()
+          local diff            = Util.statusline.section_diff(MiniStatusline.section_diff({ icon = "" }))
+          local recording       = Util.statusline.section_recording()
           local fileinfo        = MiniStatusline.section_fileinfo({ trunc_width = 120 })
-          local location        = MiniStatusline.section_location({ trunc_width = 75 })
+          local location        = MiniStatusline.section_location({ trunc_width = TRUNCATE })
           local search          = MiniStatusline.section_searchcount({ trunc_width = 75 })
           -- stylua: ignore end
 
@@ -47,14 +32,15 @@ return {
 
           return MiniStatusline.combine_groups({
             { hl = mode_hl, strings = { mode } },
-            -- { hl = 'MiniStatuslineDevinfo',  strings = { git } },
             { hl = mode_alt_hl, strings = { git } },
-            -- { hl = 'MiniStatuslineDevinfo',  strings = { git, diff, diagnostics, lsp } },
-            -- '%<', -- Mark general truncate point
+            diagnostics,
+            { hl = icon_hl, strings = { icon } },
             { hl = fname_hl, strings = { fname } },
-            -- '%=', -- End left alignment
-            -- { hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
-            -- { hl = mode_hl,                  strings = { search, location } },
+            diff,
+            "%=", -- End left alignment
+            { hl = "MatchParen", strings = { recording } },
+            { hl = "MiniStatuslineFileinfo", strings = { lsp, fileinfo } },
+            { hl = "MiniStatuslineFileinfo", strings = { search, location } },
           })
         end,
       },

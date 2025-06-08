@@ -3,7 +3,6 @@ return {
   main = "mini.git",
   init = function()
     local format_summary = function(data)
-      -- Utilize buffer-local table summary
       local summary = vim.b[data.buf].minigit_summary
       vim.b[data.buf].minigit_summary_string = summary.head_name or ""
     end
