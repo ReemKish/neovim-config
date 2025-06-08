@@ -23,9 +23,9 @@ return {
           local fname, fname_hl = Util.statusline.section_filename()
           local diff            = Util.statusline.section_diff(MiniStatusline.section_diff({ icon = "" }))
           local recording       = Util.statusline.section_recording()
-          local fileinfo        = MiniStatusline.section_fileinfo({ trunc_width = 120 })
+          local fileinfo        = MiniStatusline.section_fileinfo({ trunc_width = TRUNCATE })
           local location        = MiniStatusline.section_location({ trunc_width = TRUNCATE })
-          local search          = MiniStatusline.section_searchcount({ trunc_width = 75 })
+          local search          = MiniStatusline.section_searchcount({ trunc_width = 0 })
           -- stylua: ignore end
 
           local mode_alt_hl = mode_hl .. "Alt"
