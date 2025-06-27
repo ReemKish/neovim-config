@@ -32,7 +32,7 @@ M.section_diagnostics = function(diagnostics_text)
     local count = diag:sub(2)
     table.insert(diagnostic_parts, format[diag_type] .. count)
   end
-  return table.concat(diagnostic_parts, " ")
+  return " " .. table.concat(diagnostic_parts, " ")
 end
 
 M.section_diff = function(diff_text)
