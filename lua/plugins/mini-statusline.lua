@@ -15,6 +15,7 @@ return {
     return {
       content = {
         active = function()
+
           -- stylua: ignore start
           local mode, mode_hl   = MiniStatusline.section_mode({ trunc_width = TRUNCATE })
           local git             = MiniStatusline.section_git({ trunc_width = 40, icon = '' })
@@ -33,14 +34,14 @@ return {
           return MiniStatusline.combine_groups({
             { hl = mode_hl, strings = { mode } },
             { hl = mode_alt_hl, strings = { git } },
-            diagnostics,
             { hl = icon_hl, strings = { icon } },
             { hl = fname_hl, strings = { fname } },
-            diff,
+            diagnostics,
             "%=", -- End left alignment
             { hl = "MatchParen", strings = { recording } },
-            { hl = "MiniStatuslineFileinfo", strings = { lsp, fileinfo } },
-            { hl = "MiniStatuslineFileinfo", strings = { search, location } },
+            diff,
+            { hl = mode_alt_hl, strings = { fileinfo } },
+            { strings = { search, location } },
           })
         end,
       },
