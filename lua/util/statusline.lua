@@ -42,7 +42,7 @@ M.section_diff = function(diff_text)
     ["~"] = "%#diffChanged# ",
   }
   local diff_parts = {}
-  for diff in string.gmatch(diff_text, "(%S%d+)") do
+  for diff in string.gmatch(diff_text, "[~%+%-]%d+") do
     local diff_type = diff:sub(1, 1)
     local count = diff:sub(2)
     table.insert(diff_parts, format[diff_type] .. count)
