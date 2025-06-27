@@ -52,7 +52,7 @@ end
 
 M.section_recording = function()
   local rec_reg = vim.fn.reg_recording()
-  return rec_reg ~= "" and ("recording @" .. rec_reg) or ""
+  return rec_reg ~= "" and ("%#Error# %#MatchParen#recording @" .. rec_reg) or ""
 end
 
 return M
