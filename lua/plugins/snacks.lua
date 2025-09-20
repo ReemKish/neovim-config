@@ -1,13 +1,10 @@
 return {
   "folke/snacks.nvim",
   priority = 1000,
-  lazy = false,
-  enabled=true,
   ---@type snacks.Config
   opts = {
-    bigfile = { enabled = true },
+    bigfile = {},
     dashboard = {
-      enabled = true,
       preset = {
         header = [[
           ░▒█▄░▒█░▒█▀▀▀░▒█▀▀▀█░▒█░░▒█░▀█▀░▒█▀▄▀█          
@@ -16,18 +13,17 @@ return {
         ]],
       },
     },
-    notifier = { enabled = true },
-    input = { enabled = true },
-    styles = {
-      notification = {
-        wo = { wrap = true },
-      },
-    },
-    scroll = { enabled = true },
-    indent = { enabled = true, only_current = true },
-    quickfile = { enabled = true },
-    toggle = { enabled = true },
-    words = { enabled = true },
+    notifier = {},
+    input = {},
+    styles = { notification = { wo = { wrap = true } } },
+    scroll = {},
+    indent = { only_current = true },
+    quickfile = {},
+    toggle = {},
+    words = {},
+    rename = {},
+    zen = {},
+    picker = {},
   },
   -- stylua: ignore start
   keys = {
@@ -169,10 +165,10 @@ return {
 
     -- mini.files LSP-aware file rename.
     vim.api.nvim_create_autocmd("User", {
-    pattern = "MiniFilesActionRename",
-    callback = function(event)
-      Snacks.rename.on_rename_file(event.data.from, event.data.to)
-    end,
-  })
+      pattern = "MiniFilesActionRename",
+      callback = function(event)
+        Snacks.rename.on_rename_file(event.data.from, event.data.to)
+      end,
+    })
   end,
 }
