@@ -35,7 +35,7 @@ return {
         },
         {
           "<leader>w",
-          group = "windows",
+          group = "Windows",
           proxy = "<c-w>",
           expand = function()
             return require("which-key.extras").expand.win()

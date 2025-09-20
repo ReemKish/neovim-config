@@ -1,6 +1,5 @@
 return {
   "vimpostor/vim-tpipeline",
-  enabled = true,
   config = function()
     local update_statusline = vim.schedule_wrap(function(data)
       vim.fn["tpipeline#update"]()
