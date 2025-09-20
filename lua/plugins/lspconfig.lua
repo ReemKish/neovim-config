@@ -52,9 +52,9 @@ return {
       }
     end,
     config = function(_, opts)
-      local lspconfig = require "lspconfig"
       for server, server_config in pairs(opts.servers) do
-        lspconfig[server].setup(server_config)
+        vim.lsp.config(server, server_config)
+        vim.lsp.enable(server)
       end
 
       vim.diagnostic.config(vim.deepcopy(opts.diagnostics))
