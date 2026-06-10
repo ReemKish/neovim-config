@@ -51,6 +51,37 @@ now(function()
 end)
 
 -- Step one or two ============================================================
+now_if_args(function()
+  local ts_update = function() vim.cmd('TSUpdate') end
+  Config.on_packchanged('nvim-treesitter', { 'update' }, ts_update, ':TSUpdate')
+  add({
+    'https://github.com/nvim-treesitter/nvim-treesitter',
+    'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
+  })
+
+  -- Ensure installed
+  --stylua: ignore
+  local ensure_languages = {
+    'bash', 'c',          'cpp',  'css',   'diff', 'go',  'markdown',
+    'html', 'javascript', 'json', 'julia', 'nu',   'php', 'python',     'markdown_inline',
+    'r',    'regex',      'rst',  'rust',  'toml', 'tsx', 'typescript', 'vhs', 'yaml',
+  }
+  local isnt_installed = function(lang) return #vim.api.nvim_get_runtime_file('parser/' .. lang .. '.*', false) == 0 end
+  local to_install = vim.tbl_filter(isnt_installed, ensure_languages)
+  if #to_install > 0 then require('nvim-treesitter').install(to_install) end
+
+  -- Ensure enabled
+  local filetypes = vim.iter(ensure_languages):map(vim.treesitter.language.get_filetypes):flatten():totable()
+  vim.list_extend(filetypes, { 'checkhealth', 'markdown', 'quarto' })
+  local ts_start = function(ev) vim.treesitter.start(ev.buf) end
+  Config.new_autocmd('FileType', filetypes, ts_start, 'Ensure enabled tree-sitter')
+
+  -- Miscellaneous adjustments
+  vim.treesitter.language.register('markdown', 'quarto')
+  vim.filetype.add({
+    extension = { qmd = 'quarto', Qmd = 'quarto' },
+  })
+end)
 
 -- Step two ===================================================================
 -- Use Snacks for lazygit popup.
@@ -61,5 +92,66 @@ later(function()
   })
 end)
 
+-- Use Blink for completion.
+later(function()
+  add({ 'https://github.com/saghen/blink.lib', 'https://github.com/Saghen/blink.cmp' })
+  local cmp = require('blink.cmp')
+  cmp.build():pwait()
+  cmp.setup({
+    enabled = function()
+      return not vim.tbl_contains({ "markdown" }, vim.bo.filetype)
+        and vim.bo.buftype ~= 'prompt'
+        and vim.b.completion ~= false
+    end,
 
+    keymap = {
+      preset = "super-tab",
+      ["<C-p>"] = {},
+      ["<C-n>"] = {},
+      ["<C-j>"] = { "select_next", "fallback" },
+      ["<C-k>"] = { "select_prev", "fallback" },
+    },
 
+    completion = {
+      accept = { auto_brackets = { enabled = false } },
+      menu = {
+        draw = {
+          treesitter = { "lsp" },
+          components = {
+            kind_icon = {
+              ellipsis = false,
+              text = function(ctx)
+                local kind_icon, _, _ = require("mini.icons").get("lsp", ctx.kind)
+                return kind_icon
+              end,
+              highlight = function(ctx)
+                local _, hl, _ = require("mini.icons").get("lsp", ctx.kind)
+                return hl
+              end,
+            },
+          },
+        },
+      },
+    },
+
+    sources = {
+      min_keyword_length = function()
+        return vim.bo.filetype == "markdown" and 3 or 0
+      end,
+    },
+
+    signature = {
+      enabled = true,
+      window = {
+        border = "single",
+      },
+    },
+
+    fuzzy = {
+      frecency = { enabled = true}, -- frencency tracks the most recently/frequently used items and boosts the score of the item
+    },
+    appearance = {
+      use_nvim_cmp_as_default = true,
+    }
+  })
+end)
