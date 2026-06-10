@@ -1,3 +1,4 @@
+-- header comments generated with `toilet -f pagga "<Header>"`
 -- Create `<Leader>` mappings
 local nmap_leader = function(suffix, rhs, desc)
   vim.keymap.set('n', '<Leader>' .. suffix, rhs, { desc = desc })
@@ -29,8 +30,21 @@ Config.leader_group_clues = {
 }
 
 nmap_leader([[h]], "<cmd>let v:hlsearch = 1 - v:hlsearch<cr>", "NOHL")
-nmap_leader([[ih]], "<cmd>checkhealth<cr>", "Check Health")
 nmap_leader([[qq]], "<cmd>qa<cr>", "Quit All")
+
+
+-- ░█▀▄░█░█░█▀▀░█▀▀░█▀▀░█▀▄
+-- ░█▀▄░█░█░█▀▀░█▀▀░█▀▀░█▀▄
+-- ░▀▀░░▀▀▀░▀░░░▀░░░▀▀▀░▀░▀
+local new_scratch_buffer = function()
+  vim.api.nvim_win_set_buf(0, vim.api.nvim_create_buf(true, true))
+end
+nmap_leader('ba', '<Cmd>b#<CR>',                                 'Alternate')
+nmap_leader('bd', '<Cmd>lua MiniBufremove.delete()<CR>',         'Delete')
+nmap_leader('bD', '<Cmd>lua MiniBufremove.delete(0, true)<CR>',  'Delete!')
+nmap_leader('bs', new_scratch_buffer,                            'Scratch')
+nmap_leader('bw', '<Cmd>lua MiniBufremove.wipeout()<CR>',        'Wipeout')
+nmap_leader('bW', '<Cmd>lua MiniBufremove.wipeout(0, true)<CR>', 'Wipeout!')
 
 
 local explore_at_file = '<Cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>'
@@ -39,7 +53,9 @@ nmap_leader('ed', '<Cmd>lua MiniFiles.open()<CR>', 'Directory')
 nmap_leader('ef', explore_at_file, 'File directory')
 
 
--- f is for 'Fuzzy find'
+-- ░█▀▀░▀█▀░█▀█░█▀▄
+-- ░█▀▀░░█░░█░█░█░█
+-- ░▀░░░▀▀▀░▀░▀░▀▀░
 local pick_added_hunks_buf = '<Cmd>Pick git_hunks path="%" scope="staged"<CR>'
 local pick_workspace_symbols_live = '<Cmd>Pick lsp scope="workspace_symbol_live"<CR>'
 nmap_leader('f/', '<Cmd>Pick history scope="/"<CR>',            '"/" history')
@@ -68,7 +84,10 @@ nmap_leader('fS', '<Cmd>Pick lsp scope="document_symbol"<CR>',  'Symbols documen
 nmap_leader('fv', '<Cmd>Pick visit_paths cwd=""<CR>',           'Visit paths (all)')
 nmap_leader('fV', '<Cmd>Pick visit_paths<CR>',                  'Visit paths (cwd)')
 
--- g is for 'Git'
+
+-- ░█▀▀░▀█▀░▀█▀
+-- ░█░█░░█░░░█░
+-- ░▀▀▀░▀▀▀░░▀░
 local git_log_cmd = [[Git log --pretty=format:\%h\ \%as\ │\ \%s --topo-order]]
 local git_log_buf_cmd = git_log_cmd .. ' --follow -- %'
 nmap_leader('ga', '<Cmd>Git diff --cached<CR>',             'Added diff')
@@ -83,6 +102,12 @@ nmap_leader('go', '<Cmd>lua MiniDiff.toggle_overlay()<CR>', 'Toggle overlay')
 nmap_leader('gg', '<Cmd>lua Snacks.lazygit.open()<CR>',     'Lazygit')
 nmap_leader('gs', '<Cmd>lua MiniGit.show_at_cursor()<CR>',  'Show at cursor')
 xmap_leader('gs', '<Cmd>lua MiniGit.show_at_cursor()<CR>',  'Show at selection')
+
+
+-- ░▀█▀░█▀█░█▀▀░█▀█
+-- ░░█░░█░█░█▀▀░█░█
+-- ░▀▀▀░▀░▀░▀░░░▀▀▀
+nmap_leader('ih', "<Cmd>checkhealth<CR>",   "Check Health")
 
     -- -- Top Pickers
     -- { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
