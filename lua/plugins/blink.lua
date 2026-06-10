@@ -63,8 +63,8 @@ return {
     },
 
     fuzzy = {
-      use_frecency = true, -- frencency tracks the most recently/frequently used items and boosts the score of the item
-      use_proximity = true, -- proximity bonus boosts the score of items with a value in the buffer
+      frecency = { enabled = true}, -- frencency tracks the most recently/frequently used items and boosts the score of the item
+      proximity = { enabled = true}, -- proximity bonus boosts the score of items with a value in the buffer
     },
     appearance = {
       use_nvim_cmp_as_default = true,
