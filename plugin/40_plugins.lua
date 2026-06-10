@@ -3,7 +3,7 @@ local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 
 
 -- Step one ===================================================================
-
+-- Use custom Kanagawa colorscheme.
 now(function()
     add({"https://github.com/rebelot/kanagawa.nvim"})
 
@@ -36,6 +36,7 @@ now(function()
     vim.cmd[[colorscheme kanagawa-wave]]
 end)
 
+-- Make the Neovim statusline appear on the same line as the Tmux statusline.
 now(function()
   add({"https://github.com/vimpostor/vim-tpipeline"})
   local update_statusline = vim.schedule_wrap(function(data)
@@ -52,6 +53,7 @@ end)
 -- Step one or two ============================================================
 
 -- Step two ===================================================================
+-- Use Snacks for lazygit popup.
 later(function()
   add({'https://github.com/folke/snacks.nvim'})
   require('snacks').setup({
