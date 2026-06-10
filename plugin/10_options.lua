@@ -1,6 +1,6 @@
 --stylua: ignore start
 -- Leader key =================================================================
-vim.g.mapleader = ' '
+vim.g.mapleader = ' '  -- Use '<Space>' as the leader key
 
 -- General ====================================================================
 vim.o.backup       = false          -- Don't store backup
