@@ -12,7 +12,7 @@ vim.g.pyindent_continue = "shiftwidth()"
 
 vim.api.nvim_buf_set_var(0, "disabled_codeactions", {
   "Ruff: Fix all auto--fixable problems",
-  "Ruff: Organize imports",
+  "Organize imports",
 })
 
 vim.api.nvim_buf_set_var(0, "lightbulb_ignore_codeactions", {
