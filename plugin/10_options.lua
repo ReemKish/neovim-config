@@ -18,7 +18,7 @@ vim.cmd('filetype plugin indent on') -- Enable all filetype plugins
 
 -- UI =========================================================================
 vim.o.breakindent   = true      -- Indent wrapped lines to match line start
--- vim.o.colorcolumn   = '+1'      -- Draw colored column one step to the right of desired maximum width
+vim.o.colorcolumn   = '+1'      -- Draw colored column one step to the right of desired maximum width
 vim.o.cursorline    = true      -- Enable highlighting of the current line
 vim.o.laststatus    = 3         -- Always show statusline, not per buffer
 vim.o.linebreak     = true      -- Wrap long lines at 'breakat' (if 'wrap' is set)
@@ -56,11 +56,12 @@ vim.o.expandtab     = true     -- Convert tabs to spaces
 vim.o.formatoptions = 'rqnl1j' -- Improve comment editing
 vim.o.ignorecase    = true     -- Ignore case when searching (use `\C` to force not doing that)
 vim.o.incsearch     = true     -- Show search results while typing
+vim.o.tabstop       = 4        -- Insert 2 spaces for a tab
+vim.o.softtabstop   = 4        -- :h softtabstop
+vim.o.shiftwidth    = 4        -- Use this number of spaces for indentation
 vim.o.infercase     = true     -- Infer letter cases for a richer built-in keyword completion
-vim.o.shiftwidth    = 2        -- Use this number of spaces for indentation
 vim.o.smartcase     = true     -- Don't ignore case when searching if pattern has upper case
 vim.o.smartindent   = true     -- Make indenting smart
-vim.o.tabstop       = 2        -- Insert 2 spaces for a tab
 vim.o.virtualedit   = 'block'  -- Allow going past the end of line in visual block mode
 vim.o.confirm       = true     -- Confirm to save changes before exiting modified buffer
 
