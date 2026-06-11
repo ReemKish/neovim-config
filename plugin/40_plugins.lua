@@ -83,6 +83,47 @@ now_if_args(function()
   })
 end)
 
+-- ░█░░░█▀▀░█▀█
+-- ░█░░░▀▀█░█▀▀
+-- ░▀▀▀░▀▀▀░▀░░
+now_if_args(function()
+    add({ "https://github.com/neovim/nvim-lspconfig" })
+    vim.lsp.enable({
+      'c',
+      'clangd',
+      'lua_ls',
+      'pyright',
+    })
+
+    vim.diagnostic.config({
+      severity_sort = true,
+      signs = { -- Show gutter signs.
+        priority = 100,
+        severity = { min = 'WARN', max = 'ERROR' }, -- Only for warnings and errors.
+        text = {
+          [vim.diagnostic.severity.ERROR] = '',
+          [vim.diagnostic.severity.WARN]  = '',
+          [vim.diagnostic.severity.HINT]  = '',
+          [vim.diagnostic.severity.INFO]  = '',
+        },
+      },
+      virtual_text = { -- Show virtual text only for errors.
+        severity = { min = "ERROR", max = "ERROR" },
+        prefix = '●',
+      },
+      underline = true, -- Underline erronous element.
+      update_in_insert = false, -- Don't update diagnostics when typing.
+      float = {
+        focusable = true,
+        style = "minimal",
+        border = "rounded",
+        source = "always",
+        header = "", -- Remove 'Diagnotics:' default header
+        prefix = "", -- Remove '1. 2. 3. ..' default prefix
+      },
+    })
+end)
+
 -- Step two ===================================================================
 -- Use Snacks for lazygit popup.
 later(function()
