@@ -77,6 +77,7 @@ now_if_args(function()
   Config.new_autocmd('FileType', filetypes, ts_start, 'Ensure enabled tree-sitter')
 end)
 
+
 -- ░█░░░█▀▀░█▀█
 -- ░█░░░▀▀█░█▀▀
 -- ░▀▀▀░▀▀▀░▀░░
