@@ -17,7 +17,8 @@ Config.leader_group_clues = {
   -- { mode = 'n', keys = '<Leader>t', desc = '+Terminal/Minitest' },
   -- { mode = 'n', keys = '<Leader>T', desc = '+Test' },
   -- { mode = 'n', keys = '<Leader>v', desc = '+Visits' },
-  { mode = 'n', keys = '<Leader>v', desc = '+Info' },
+  { mode = 'n', keys = '<Leader>c', desc = '+Code' },
+  { mode = 'n', keys = '<Leader>i', desc = '+Info' },
   --
   { mode = 'x', keys = '<Leader>g', desc = '+Git' },
   -- { mode = 'x', keys = '<Leader>l', desc = '+Language' },
@@ -98,11 +99,17 @@ nmap_leader('gs', '<Cmd>lua MiniGit.show_at_cursor()<CR>',  'Show at cursor')
 xmap_leader('gs', '<Cmd>lua MiniGit.show_at_cursor()<CR>',  'Show at selection')
 
 
+-- ░█▀▀░█▀█░█▀▄░█▀▀
+-- ░█░░░█░█░█░█░█▀▀
+-- ░▀▀▀░▀▀▀░▀▀░░▀▀▀
+nmap_leader('ca', Util.lsp.code_action,   "Code Action")
+
+
 -- ░▀█▀░█▀█░█▀▀░█▀█
 -- ░░█░░█░█░█▀▀░█░█
 -- ░▀▀▀░▀░▀░▀░░░▀▀▀
 nmap_leader('ih', "<Cmd>checkhealth<CR>",   "Check Health")
-nmap_leader('ih', "<Cmd>checkhealth lsp<CR>",   "LSP Info")
+nmap_leader('il', "<Cmd>checkhealth lsp<CR>",   "LSP Info")
 
     -- -- Top Pickers
     -- { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
