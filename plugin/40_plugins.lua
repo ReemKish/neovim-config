@@ -75,12 +75,6 @@ now_if_args(function()
   vim.list_extend(filetypes, { 'checkhealth', 'markdown', 'quarto' })
   local ts_start = function(ev) vim.treesitter.start(ev.buf) end
   Config.new_autocmd('FileType', filetypes, ts_start, 'Ensure enabled tree-sitter')
-
-  -- Miscellaneous adjustments
-  vim.treesitter.language.register('markdown', 'quarto')
-  vim.filetype.add({
-    extension = { qmd = 'quarto', Qmd = 'quarto' },
-  })
 end)
 
 -- ░█░░░█▀▀░█▀█
@@ -99,7 +93,8 @@ now_if_args(function()
       severity_sort = true,
       signs = { -- Show gutter signs.
         priority = 100,
-        severity = { min = 'WARN', max = 'ERROR' }, -- Only for warnings and errors.
+        -- Signs only for warnings and errors.
+        severity = { min = vim.diagnostic.severity.WARN, max = vim.diagnostic.severity.ERROR },
         text = {
           [vim.diagnostic.severity.ERROR] = '',
           [vim.diagnostic.severity.WARN]  = '',
@@ -108,7 +103,7 @@ now_if_args(function()
         },
       },
       virtual_text = { -- Show virtual text only for errors.
-        severity = { min = "ERROR", max = "ERROR" },
+        severity = { min = vim.diagnostic.severity.ERROR, max = vim.diagnostic.severity.ERROR },
         prefix = '●',
       },
       underline = true, -- Underline erronous element.
@@ -117,7 +112,7 @@ now_if_args(function()
         focusable = true,
         style = "minimal",
         border = "rounded",
-        source = "always",
+        source = 'if_many',
         header = "", -- Remove 'Diagnotics:' default header
         prefix = "", -- Remove '1. 2. 3. ..' default prefix
       },
