@@ -102,8 +102,15 @@ later(function()
   ai.setup({
     custom_textobjects = {
       B = MiniExtra.gen_ai_spec.buffer(),
-      F = ai.gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' }),
+      D = MiniExtra.gen_ai_spec.diagnostic(),
+      I = MiniExtra.gen_ai_spec.indent(),
+      L = MiniExtra.gen_ai_spec.line(),
+      N = MiniExtra.gen_ai_spec.number(),
+      f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
+      c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }),
       o = ai.gen_spec.treesitter({ a = '@block.outer', i = '@block.inner' }),
+      u = ai.gen_spec.function_call(),
+      U = ai.gen_spec.function_call({ name_pattern = "[%w_]" }),
     },
     search_method = 'cover',
   })
