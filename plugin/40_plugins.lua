@@ -219,3 +219,59 @@ later(function()
   add({ "https://github.com/eandrju/cellular-automaton.nvim" })
   vim.keymap.set('n', "<Leader>~", "<Cmd>CellularAutomaton make_it_rain<CR>")
 end)
+
+later(function()
+  add({ "https://github.com/navarasu/onedark.nvim" })
+end)
+
+later(function()
+  add({ "https://github.com/sainnhe/sonokai" })
+end)
+
+later(function()
+  add({ "https://github.com/folke/tokyonight.nvim" })
+end)
+
+later(function()
+  add({ "https://github.com/catppuccin/nvim" })
+  require('catppuccin').setup({
+    integrations = {
+      aerial = true,
+      dashboard = true,
+      grug_far = true,
+      gitsigns = true,
+      headlines = true,
+      illuminate = true,
+      indent_blankline = { enabled = true },
+      leap = true,
+      lsp_trouble = true,
+      mason = true,
+      markdown = true,
+      mini = true,
+      navic = { enabled = true, custom_bg = "lualine" },
+      neotest = true,
+      neotree = true,
+      noice = true,
+      notify = true,
+      semantic_tokens = true,
+      telescope = true,
+      treesitter = true,
+      treesitter_context = true,
+      native_lsp = {
+        enabled = true,
+        underlines = {
+          errors = { "undercurl" },
+          hints = { "undercurl" },
+          warnings = { "undercurl" },
+          information = { "undercurl" },
+        },
+      },
+    },
+  })
+end)
+
+later(function()
+  add({ "https://github.com/echasnovski/mini.colors" })
+  require('mini.colors').setup({})
+end)
+
