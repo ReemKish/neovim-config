@@ -87,6 +87,7 @@ now_if_args(function()
       'clangd',
       'lua_ls',
       'pyright',
+      'ruff',
     })
 
     vim.diagnostic.config({
