@@ -120,6 +120,27 @@ now_if_args(function()
     })
 end)
 
+now_if_args(function ()
+  add({ "https://github.com/kosayoda/nvim-lightbulb" })
+  require('nvim-lightbulb').setup({
+      priority = 1000, -- Should be greater priorty then diagnostic signs.
+      code_lenses = true,
+      autocmd = {
+        enabled = true,
+      },
+      filter = function(_, codeaction)
+        local ok, ignore_codeactions = pcall(vim.api.nvim_buf_get_var, 0, "lightbulb_ignore_codeactions")
+        ignore_codeactions = ok and ignore_codeactions or {}
+        for _, ignore_codeaction in ipairs(ignore_codeactions) do
+          if string.find(codeaction.title, ignore_codeaction) then
+            return false
+          end
+        end
+        return true
+      end,
+  })
+end)
+
 -- Step two ===================================================================
 -- Use Snacks for lazygit popup.
 later(function()
