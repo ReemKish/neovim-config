@@ -24,5 +24,20 @@ vim.api.nvim_buf_set_var(0, "lightbulb_ignore_codeactions", {
 -- Keybindings
 vim.keymap.set('i', '<M-i>', ' = ', { buffer = 0 })
 
+-- ftplugin/python.lua
+vim.api.nvim_create_autocmd("LspAttach", {
+  buffer = 0,
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if not client or client.name ~= "ruff" then return end
+    vim.keymap.set("n", "<leader>co", Util.lsp.action["source.organizeImports"],
+      { buffer = args.buf, desc = "Organize imports"
+    })
+    vim.keymap.set("n", "<leader>cF", Util.lsp.action["source.fixAll"],
+      { buffer = args.buf, desc = "Fix all"
+    })
+  end,
+})
+
 -- mini.indentscope
 vim.b.miniindentscope_config = { options = { border = 'top' } }
