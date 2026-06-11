@@ -1,3 +1,7 @@
+vim.bo.shiftwidth = 2
+vim.bo.tabstop = 2
+vim.bo.softtabstop = 2
+
 vim.api.nvim_buf_set_keymap(0, "i", "<M-i>", " = ", { noremap = true })
 
 -- Use custom comment leaders to allow both nested variants (`--` and `----`)
