@@ -214,3 +214,8 @@ later(function()
     }
   })
 end)
+
+later(function()
+  add({ "https://github.com/eandrju/cellular-automaton.nvim" })
+  vim.keymap.set('n', "<Leader>~", "<Cmd>CellularAutomaton make_it_rain<CR>")
+end)
