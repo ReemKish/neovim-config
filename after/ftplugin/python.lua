@@ -20,3 +20,9 @@ vim.api.nvim_buf_set_var(0, "lightbulb_ignore_codeactions", {
   "Ruff: Organize imports",
   "Disable for this line",
 })
+
+-- Keybindings
+vim.keymap.set('i', '<M-i>', ' = ', { buffer = 0 })
+
+-- mini.indentscope
+vim.b.miniindentscope_config = { options = { border = 'top' } }
