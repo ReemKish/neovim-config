@@ -29,7 +29,6 @@ Config.leader_group_clues = {
   -- { mode = 'x', keys = '<Leader>r', desc = '+R' },
 }
 
-nmap_leader([[h]], "<cmd>let v:hlsearch = 1 - v:hlsearch<cr>", "NOHL")
 nmap_leader([[qq]], "<cmd>qa<cr>", "Quit All")
 
 
@@ -108,6 +107,7 @@ xmap_leader('gs', '<Cmd>lua MiniGit.show_at_cursor()<CR>',  'Show at selection')
 -- ░░█░░█░█░█▀▀░█░█
 -- ░▀▀▀░▀░▀░▀░░░▀▀▀
 nmap_leader('ih', "<Cmd>checkhealth<CR>",   "Check Health")
+nmap_leader('ih', "<Cmd>checkhealth lsp<CR>",   "LSP Info")
 
     -- -- Top Pickers
     -- { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
