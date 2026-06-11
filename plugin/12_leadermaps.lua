@@ -1,11 +1,6 @@
 -- header comments generated with `toilet -f pagga "<Header>"`
--- Create `<Leader>` mappings
-local nmap_leader = function(suffix, rhs, desc)
-  vim.keymap.set('n', '<Leader>' .. suffix, rhs, { desc = desc })
-end
-local xmap_leader = function(suffix, rhs, desc)
-  vim.keymap.set('x', '<Leader>' .. suffix, rhs, { desc = desc })
-end
+local nmap_leader = Util.keymap.nmap_leader
+local xmap_leader = Util.keymap.xmap_leader
 -- Create global tables with information about clue groups in certain modes
 -- Structure of tables is taken to be compatible with 'mini.clue'.
 Config.leader_group_clues = {

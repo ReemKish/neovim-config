@@ -1,12 +1,5 @@
-local map = function(mode, lhs, rhs, opts)
-  opts = opts or { noremap = true, silent = true }
-  vim.keymap.set(mode, lhs, rhs, opts)
-end
-
-local unmap = function(mode, lhs)
-  vim.keymap.del(mode, lhs)
-end
-
+local map = Util.keymap.map
+local unmap = Util.keymap.unmap
 
 -- Clear search and stop snippet on escape
 map({ "i", "n", "s" }, "<esc>", function()
