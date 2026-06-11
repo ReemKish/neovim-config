@@ -25,7 +25,6 @@ end
 
 -- Define custom `vim.pack.add()` hook helper
 Config.on_packchanged = function(plugin_name, kinds, callback, desc)
-  if vim.fn.has('nvim-0.12') == 0 then return end
   local f = function(ev)
     local name, kind = ev.data.spec.name, ev.data.kind
     if not (name == plugin_name and vim.tbl_contains(kinds, kind)) then return end
