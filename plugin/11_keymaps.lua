@@ -15,10 +15,10 @@ map("n", "gco", function() Util.edit.insert_comment("o") end, { desc = "Add Comm
 map("n", "gcA", function() Util.edit.insert_comment("A  ") end, { desc = "Add Comment To Line"})
 
 -- Unmap default LSP keymappings (:h grr)
-unmap("n", "grr")
-unmap("n", "gra")
-unmap("n", "gri")
-unmap("n", "grn")
+-- unmap("n", "grr")
+-- unmap("n", "gra")
+-- unmap("n", "gri")
+-- unmap("n", "grn")
 
 -- Traditional editor keymaps.
 map({ "i", "x", "n", "s" }, "<C-s>", "<CMD>confirm write<CR>", { desc = "Save File" })

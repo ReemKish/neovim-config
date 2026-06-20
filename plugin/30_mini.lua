@@ -279,7 +279,7 @@ end)
 later(function() require('mini.move').setup({ options = { reindent_linewise = false } }) end)
 
 later(function()
-  require('mini.operators').setup()
+  require('mini.operators').setup({ replace = { prefix = 'cr'}})
 
   vim.keymap.set('n', '(', '<Cmd>normal gxiagxila<CR>', { desc = 'Move arg left' })
   vim.keymap.set('n', ')', '<Cmd>normal gxiagxina<CR>', { desc = 'Move arg right' })
