@@ -142,6 +142,21 @@ now_if_args(function ()
   })
 end)
 
+now_if_args(function()
+  add({ "https://github.com/nvim-lua/plenary.nvim" })
+  add({ "https://github.com/mikavilpas/yazi.nvim" })
+  -- require('yazi').setup({})
+  require('yazi').setup({ open_for_directories = true })
+  vim.g.loaded_netrwPlugin = 1
+  vim.api.nvim_create_autocmd("UIEnter", {
+    callback = function()
+      require("yazi").setup({
+        open_for_directories = true,
+      })
+    end,
+  })
+end)
+
 -- Step two ===================================================================
 -- Use Snacks for lazygit popup.
 later(function()
@@ -274,4 +289,3 @@ later(function()
   add({ "https://github.com/echasnovski/mini.colors" })
   require('mini.colors').setup({})
 end)
-

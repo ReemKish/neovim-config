@@ -111,6 +111,12 @@ nmap_leader('ca', Util.lsp.code_action,   "Code Action")
 nmap_leader('ih', "<Cmd>checkhealth<CR>",   "Check Health")
 nmap_leader('il', "<Cmd>checkhealth lsp<CR>",   "LSP Info")
 
+
+-- ░█▄█░▀█▀░█▀▀░█▀▀
+-- ░█░█░░█░░▀▀█░█░░
+-- ░▀░▀░▀▀▀░▀▀▀░▀▀▀
+nmap_leader('-', "<Cmd>Yazi<CR>",   "Yazi")
+
     -- -- Top Pickers
     -- { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
     -- { "<leader>,", function() Snacks.picker.buffers() end, desc = "Buffers" },

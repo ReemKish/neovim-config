@@ -208,7 +208,12 @@ later(function() require('mini.diff').setup() end)
 later(function() require('mini.doc').setup() end)
 
 now_if_args(function()
-  require('mini.files').setup({ windows = { preview = true } })
+  require('mini.files').setup({
+    options = {
+      use_as_default_explorer = false,  -- We use Yazi for editing directories.
+    },
+    windows = { preview = true }
+  })
 
   Config.new_autocmd('User', 'MiniFilesExplorerOpen', function()
     MiniFiles.set_bookmark('c', vim.fn.stdpath('config'), { desc = 'Config' })
