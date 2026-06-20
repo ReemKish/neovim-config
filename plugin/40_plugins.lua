@@ -147,7 +147,7 @@ end)
 later(function()
   add({'https://github.com/folke/snacks.nvim'})
   require('snacks').setup({
-    lazygit = { enabled = true }
+    lazygit = {},
   })
 end)
 
