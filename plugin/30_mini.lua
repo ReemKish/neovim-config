@@ -207,7 +207,10 @@ now_if_args(function()
     options = {
       use_as_default_explorer = false,  -- We use Yazi for editing directories.
     },
-    windows = { preview = true }
+    windows = {
+      preview = true,
+      width_preview = 60,
+    }
   })
 
   Config.new_autocmd('User', 'MiniFilesExplorerOpen', function()
