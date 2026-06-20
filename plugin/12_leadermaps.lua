@@ -19,6 +19,7 @@ Config.leader_group_clues = {
   -- { mode = 'n', keys = '<Leader>v', desc = '+Visits' },
   { mode = 'n', keys = '<Leader>c', desc = '+Code' },
   { mode = 'n', keys = '<Leader>i', desc = '+Info' },
+  { mode = 'n', keys = '<Leader>x', desc = '+Trouble' },
   --
   { mode = 'x', keys = '<Leader>g', desc = '+Git' },
   -- { mode = 'x', keys = '<Leader>l', desc = '+Language' },
@@ -103,6 +104,8 @@ xmap_leader('gs', '<Cmd>lua MiniGit.show_at_cursor()<CR>',  'Show at selection')
 -- ░█░░░█░█░█░█░█▀▀
 -- ░▀▀▀░▀▀▀░▀▀░░▀▀▀
 nmap_leader('ca', Util.lsp.code_action,   "Code Action")
+nmap_leader('cs', "<Cmd>Trouble symbols toggle focus=false<CR>",   "Symbols")
+nmap_leader('cl', "<Cmd>Trouble lsp toggle focus=false win.position=right<CR>",   "LSP Definitions / References / ...")
 
 
 -- ░▀█▀░█▀█░█▀▀░█▀█
@@ -110,6 +113,13 @@ nmap_leader('ca', Util.lsp.code_action,   "Code Action")
 -- ░▀▀▀░▀░▀░▀░░░▀▀▀
 nmap_leader('ih', "<Cmd>checkhealth<CR>",   "Check Health")
 nmap_leader('il', "<Cmd>checkhealth lsp<CR>",   "LSP Info")
+
+
+-- ░█▀▄░▀█▀░█▀█░█▀▀░█▀█░█▀█░█▀▀░▀█▀░▀█▀░█▀▀░█▀▀
+-- ░█░█░░█░░█▀█░█░█░█░█░█░█░▀▀█░░█░░░█░░█░░░▀▀█
+-- ░▀▀░░▀▀▀░▀░▀░▀▀▀░▀░▀░▀▀▀░▀▀▀░░▀░░▀▀▀░▀▀▀░▀▀▀
+nmap_leader('xx', "<Cmd>Trouble diagnostics toggle<CR>",   "Diagnostics")
+nmap_leader('xX', "<Cmd>Trouble diagnostics toggle filter.buf=0<CR>",   "Buffer Diagnostics")
 
 
 -- ░█▄█░▀█▀░█▀▀░█▀▀
