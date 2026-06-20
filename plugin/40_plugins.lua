@@ -291,11 +291,6 @@ later(function()
 end)
 
 later(function()
-  add({ "https://github.com/echasnovski/mini.colors" })
-  require('mini.colors').setup()
-end)
-
-later(function()
   add({ "https://github.com/folke/trouble.nvim" })
   require('trouble').setup()
 end)

@@ -194,9 +194,6 @@ later(function()
   })
 end)
 
--- Don't really need it on daily basis
--- later(function() require('mini.colors').setup() end)
-
 later(function() require('mini.comment').setup() end)
 
 later(function() require('mini.cursorword').setup() end)
