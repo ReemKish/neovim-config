@@ -286,7 +286,12 @@ end)
 later(function() require('mini.pairs').setup({ modes = { insert = true, command = true, terminal = false } }) end)
 
 later(function()
-  require('mini.pick').setup()
+  require('mini.pick').setup({
+    mappings = {  -- Match Blink completion bindings
+      move_down = '<C-j>',
+      move_up = '<C-k>',
+    }
+  })
   vim.keymap.set('n', ',', '<Cmd>Pick buf_lines scope="current" preserve_order=true<CR>', { nowait = true })
 
   MiniPick.registry.projects = function()
