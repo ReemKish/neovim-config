@@ -87,7 +87,7 @@ now_if_args(function()
       'c',
       'clangd',
       'lua_ls',
-      'pyright',
+      'ty',
       'ruff',
     })
 
