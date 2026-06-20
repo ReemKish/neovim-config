@@ -168,9 +168,10 @@ end)
 
 -- Use Blink for completion.
 later(function()
-  add({ 'https://github.com/saghen/blink.lib', 'https://github.com/Saghen/blink.cmp' })
+  add({
+    { src = 'https://github.com/Saghen/blink.cmp', version = vim.version.range('1.*') }
+  })
   local cmp = require('blink.cmp')
-  cmp.build():pwait()
   cmp.setup({
     enabled = function()
       return not vim.tbl_contains({ "markdown" }, vim.bo.filetype)
@@ -226,7 +227,11 @@ later(function()
     },
     appearance = {
       use_nvim_cmp_as_default = true,
-    }
+    },
+    cmdline = {
+      keymap = { preset = 'inherit' },
+      completion = { menu = { auto_show = true } },
+    },
   })
 end)
 
